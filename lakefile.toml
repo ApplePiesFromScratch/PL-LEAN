@@ -1,0 +1,17 @@
+name = "plcore"
+defaultTargets = ["PLC", "PLCTac", "Plants", "Price", "Desk"]
+
+[[lean_lib]]
+name = "PLC"
+
+[[lean_lib]]
+name = "PLCTac"
+
+[[lean_lib]]
+name = "Plants"
+
+[[lean_lib]]
+name = "Price"
+
+[[lean_lib]]
+name = "Desk"

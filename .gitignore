@@ -1,0 +1,13 @@
+.lake/
+bench/tape
+bench/tape_plant
+bench/tape_ubsan
+bench/tape_count
+bench/tape_div
+bench/tape_div_red
+bench/tape_div_nc
+bench/tape_div_plant
+bench/tape_div_ubsan
+__pycache__/
+*.pyc
+check.log

@@ -1,0 +1,8 @@
+K11a agree exactly only where u*v = 0: True | pairs agreeing: 5 of 9
+K11a at u = v = 1/10: counting 1/5 composed 20/101 gap 1/505
+K11a precision 1/100: they agree within it for u = v up to 1/6
+K11a precision 1/10000: they agree within it for u = v up to 1/28
+K11a precision 1/1000000: they agree within it for u = v up to 1/126
+K11b floats: (0.1+0.2)+0.3 == 0.1+(0.2+0.3): False | 0.6000000000000001 0.6
+K11b ratios agree: True
+K11b dyadic floats agree: True

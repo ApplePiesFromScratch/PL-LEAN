@@ -1,0 +1,7 @@
+[PASS] A1 every PLC declaration written by hand: no axioms (plant caught)
+[PASS] A1t no simp/omega/aesop/linarith/norm_num/grind in PLC code (plant caught)
+[PASS] A3 key theorems present and axiom-free (plant caught)
+[PASS] A4 planted faults flagged (plant caught)
+[PASS] R3 normal forms in no claim outside Ring.lean (plant caught)
+hand-written PLC declarations: 155 | rows: 373
+verdict PASS

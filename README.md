@@ -1,0 +1,121 @@
+# PL-LEAN
+
+[![check](https://github.com/ApplePiesFromScratch/PL-LEAN/actions/workflows/check.yml/badge.svg)](https://github.com/ApplePiesFromScratch/PL-LEAN/actions/workflows/check.yml)
+
+Propagation Logic (James Pugmire) in Lean 4, built on the kernel alone, plus a bare-metal C implementation checked
+against it.
+
+Every result here is checked by Lean's kernel, and none depends on `propext`, `Quot.sound` or `Classical.choice`.
+Those axioms enter Lean only through library proofs (`simp`, `omega`, and several core lemmas), so this project
+proves its own arithmetic and refuses any proof that carries an axiom.
+
+```
+sh check.sh      # Lean build, axiom audit, gate, benches in Lean, C (also under UBSan) and Python
+```
+
+Requirements: Lean 4.36 (elan installs it from `lean-toolchain`), Python 3, gcc. CI runs `check.sh` on every push.
+
+## What it builds
+
+### 1. A foundation without axioms (`PLC/Nat.lean`, `PLC/Z.lean`, `PLC/ZDiv.lean`)
+
+- **Counting.** Commutativity, associativity, distributivity and cancellation, each proved by induction from how
+  + and × are built.
+- **Signed counts.** A signed count is a relation between two counts, a gain and a loss: (p, n) reads p − n. No
+  quotient is taken. The ring laws hold as exact equalities of pairs. A weigh (p₁ + n₂ = p₂ + n₁) reads a pair; it is
+  a congruence and transitive.
+- **No zero divisors.** If neither x nor y is still (gain = loss), neither is x·y.
+
+### 2. Readings, rates and the backward sweep (`PLC/Graph.lean`, `PLC/Learn.lean`, `PLC/Tape.lean`)
+
+- **Readings.** A reading is (value, rate). A graph is built from pins (readings fed from outside), literals, + and
+  ×. Nothing is a function of an independent variable. "The rate against pin i" means pin i's rate slot is 1 and
+  every other pin's is 0.
+- **Forward.** Readings carried through the graph: + adds the channels; × mixes them, (a,b)(c,d) = (ac, ad + bc).
+- **Backward.** A seed sent against the arrows: through + it passes unchanged, through × it is scaled by the other
+  input's value, and pins collect what reaches them.
+- **`back_fwd`.** For every graph, assignment, pin and seed, the backward sweep gives exactly the seed times the
+  forward rate. Both are the same path sum read from opposite ends: × along a path, + across paths.
+- **`VG.backV`.** Values computed once and stored on the tree, then one sweep fills every pin. Proved equal (`tape_sweep`).
+- **Worked runs, checked by the kernel:**
+  - x⁵ at 4 has rate 1280, both ways.
+  - A squared error at w = 1 is 9, with rate −18.
+  - One step with the anchored ratio 1/18 moves w to 2, where the error is 0. The update is a cross-multiplied
+    equation, with no division.
+
+### 3. Division: a ratio is formed only between two readings (`PLC/Div.lean`)
+
+- **Nothing divides inside the graph.** Every node carries a numerator graph and a denominator graph; a division
+  swaps channels: a/b = (Na·Db) over (Da·Nb).
+- **The ratio is read once, at the end.** The rate of a quotient is (N′·D − N·D′) over D·D.
+- **Every division node checks for θ.** A divisor whose value is still answers `divByStill`, a named refusal.
+  Checking only at the end is not enough. In 1/(1/0) the zero lands in a numerator, the final bottom is anchored, and
+  a ratio read only at the end would print 0 where the graph has no value (`hidden_refusal`).
+- **Backward and forward agree.** They give the same quotient rate, and refuse together (`backQ_rateQ`).
+- **Worked run:** x/(x+1) at 2 has value 2/3 and rate 1/9.
+
+### 4. `plring`: polynomial identities by computation (`PLC/Ring.lean`, `PLCTac/`)
+
+- **Normal forms are labels.** `norm` sorts monomials and combines coefficients. Choosing a normal form is choosing
+  a representative, so a matching normal form proves nothing on its own.
+- **`sound` is the only exit.** Matching labels imply equal values for every assignment, proved with no axioms.
+- **`broken` shows why.** It is a normaliser that drops coefficients, and the kernel exhibits two expressions with
+  different values that share its label.
+- **The tactic is a route, not a witness.** `plring` reads a goal into expressions and closes it with `sound`; the
+  kernel re-checks the whole term. `Tests/Ring.lean` pins its refusal of a false identity.
+
+### 5. Conflations: agreement on a narrow alphabet read as identity (`PLC/Conflate.lean`, `bench/conflate.py`)
+
+Each conflation is two operations that agree on a narrow alphabet (proved) and differ on a wider one (a witness).
+
+| | Two operations | Agree on | Differ at |
+|---|---|---|---|
+| K1 | AND as product / as min | {0, 1} | (½, ½) |
+| K2 | truncated / signed subtraction | a = b + k | 2 − 5 |
+| K3 | 8-bit wrapping / counting + | a + b < 256 | 200 + 100 |
+| K4 | rotations composed in either order | the plane (exact) | space: entry −20 vs −12 |
+| K5 | "rate of a product = product of rates" / mix | still readings | x·x at 3: 1 vs 6 |
+| K6 | compare per group / compare totals (Simpson) | — | A wins each group, B the total |
+| K7 | energy (dot) / torque (cross) | the same unit | r ⟂ F: 0 vs 1 |
+| K8 | forward rates / backward rates | the output | cost: P pins forward = P × backward |
+| K11 | u + v / (u+v)/(1+uv) | uv = 0 | 1/10 + 1/10 |
+| K12 | refuse per division / refuse at the end | anchored divisors | 1/(1/0) |
+
+### 6. A C version (`bench/`)
+
+- **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
+  then one backward sweep.
+- **`tape_div.c`.** Numerator and denominator channels on shared nodes, refusing per division node.
+- **Overflow is refused by name** ("overflow"), never wrapped. It is not θ: θ is a ratio with no anchor; overflow is
+  a value outside the alphabet.
+
+The bench checks C, C under UBSan, Lean (`#eval`) and Python against each other on 300 random graphs, and the
+division bench against the textbook quotient rule. Each has a planted fault that must change its output.
+
+## What the audit shows about Lean itself
+
+`Price.lean` lists, for every declaration, the axioms it depends on (`collectAxioms`) and the distinctions it stands
+on (constructors, types, definitions). `#why` traces a path to an axiom. `#leans` lists the outside theorems a body of
+work reaches. Some readings:
+- Lean reports axioms, and does not price distinctions: an axiom-free theorem still stands on dozens of constructors.
+- Core lemmas such as `Int.mul_comm`, `Nat.mul_assoc` and `Int.add_comm` are proved through `eq_self`, so they cost
+  propext.
+- A wildcard pattern over constructors compiles through a binary AND on the constructor index, and its termination
+  proof costs propext. Here every case is written out.
+- `mk.inj` (if equal, the fields are equal) is free. `mk.injEq` (equality is equality of the fields) costs propext.
+- Completing a number from agreeing rules (a quotient) costs `Quot.sound`. A rule that keeps its stage and its proof
+  needs none of the three axioms.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `PLC/` | the foundation, readings, graphs, division, the ring procedure, conflations |
+| `PLCTac/` | `plring` (writes proofs; never part of one) |
+| `Plants/` | planted faults the gate must flag: `simp`, `omega`, core `Nat.mul_assoc`, `sorry`, an unused axiom |
+| `Price.lean`, `Audit.lean`, `Leans.lean` | the axiom auditor |
+| `Desk/`, `bench/` | Lean printers; the C tapes, the generators, the comparers |
+| `tools/` | the gate (`check.py`), `casecheck.py`, `wordlint.py`, `ledger.py` |
+| `ledger/` | claims sealed before they are run, and the results |
+
+MIT (see LICENSE).
