@@ -1,5 +1,6 @@
 import PLC.Z
-/-! PLC.Graph: the calculus step before backpropagation, and backpropagation itself.
+/-! PLC.Graph: rates carried forward through a graph, and the backward sweep. The sweep's outputs agree with those of
+  reverse-mode differentiation (backpropagation); what each takes as primitive differs (rigor docs/CONFLATIONS.md M3).
 
 A graph is built from pins (readings fed from outside), literals, + and ×. Nothing here is a function of an
 independent variable: a pin is a reading, and "the rate against pin i" means pin i's rate channel is 1 and every
@@ -7,7 +8,7 @@ other pin's is 0 (isolate).
 
   forward (the calculus step): carry a reading (value, rate) through the graph by the diary's rules: add channels for
     +, mix (Leibniz) for ×. One pass per pin.
-  backward (backpropagation): send a seed ratio against the arrows. Through + it goes to both inputs unchanged;
+  backward (the sweep): send a seed ratio against the arrows. Through + it goes to both inputs unchanged;
     through × it is scaled by the other input's value. A pin collects what reaches it. `back` here is the rule, as a
     function of the pin, and it recomputes values; it is not one pass. The one-sweep, values-stored form is
     `VG.backV` in PLC/Tape.lean, proved equal.
@@ -47,7 +48,7 @@ def fwd (env : Nat → Z) (i : Nat) : G → R
   | add a b => R.add (fwd env i a) (fwd env i b)
   | mul a b => R.mix (fwd env i a) (fwd env i b)
 
-/-- backpropagation: a seed s sent against the arrows; what reaches pin i -/
+/-- the backward sweep: a seed s sent against the arrows; what reaches pin i -/
 def back (env : Nat → Z) : G → Z → Nat → Z
   | pin j, s, i => if j = i then s else Z.zero
   | lit _, _, _ => Z.zero

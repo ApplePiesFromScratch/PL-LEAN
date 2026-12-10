@@ -4,6 +4,10 @@ set -e
 export PATH="$HOME/.elan/bin:$PATH"
 python3 tools/casecheck.py
 if python3 tools/casecheck.py --plant > /dev/null; then echo "casecheck: PLANT MISSED"; exit 1; else echo "casecheck: plant caught"; fi
+python3 tools/idlint.py
+python3 tools/idlint.py --plant
+printf 'The sweep is known else''where as backpropagation.\n' > /tmp/_id_plant.md
+if python3 tools/idlint.py /tmp/_id_plant.md > /dev/null; then echo "idlint: PLANT MISSED"; exit 1; else echo "idlint: planted file caught"; fi
 lake build
 lake env lean Audit.lean 2>&1 | grep -o "AUDIT.*" | sed 's/AUDIT //' > audit.txt
 lake env lean Tests/Ring.lean && echo "plring tests: true identities proved, false one refused"

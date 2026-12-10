@@ -1,0 +1,2 @@
+# idlint skips: path  # reason
+paper/tools/prose_gate.py  # the paper's prose gate states the same rule and plants a violating sentence
