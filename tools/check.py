@@ -28,7 +28,8 @@ def A4(R):
     d = {r["name"]: r["ax"] for r in R}
     return ("propext" in d.get("Plants.core_assoc", []) and "propext" in d.get("Plants.by_simp", [])
             and "propext" in d.get("Plants.by_omega", []) and "sorryAx" in d.get("Plants.unpaid", [])
-            and d.get("Plants.quietly") == ["Plants.quietly"])
+            and d.get("Plants.quietly") == ["Plants.quietly"]
+            and "Quot.sound" in d.get("Plants.fun_identity", []))
 def KEY(R):
     d = {r["name"]: r["ax"] for r in R}
     keys = ["PLC.G.back_fwd", "PLC.G.fwd_v", "PLC.G.backAcc_back", "PLC.G.sweep", "PLC.G.x5_rate_backward",
@@ -36,7 +37,8 @@ def KEY(R):
             "PLC.G.backV_annot", "PLC.G.tape_sweep", "PLC.K.mul_congr", "PLC.K.k4_plane_commutes",
             "PLC.K.k6_total_B", "PLC.K.k8_one_pin_same", "PLC.Ring.sound", "PLC.Ring.broken",
             "PLC.Z.no_zero_div", "PLC.GD.valQ_ok", "PLC.GD.backQ_rateQ", "PLC.GD.example_rate",
-            "PLC.GD.example_back", "PLC.GD.hidden_refusal"]
+            "PLC.GD.example_back", "PLC.GD.hidden_refusal",
+            "PLC.Identity.nudge_mix_self", "PLC.Identity.agree_everywhere", "PLC.Identity.distinct"]
     return all(d.get(k) == [] for k in keys)
 
 def mutate(R, f):

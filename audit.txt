@@ -123,6 +123,16 @@ PLC.Div PLC.GD.valQ.match_1 axioms=[] ctors=7 types=5 defs=4 thms=0 recs=1 quot=
 PLC.Div PLC.GD.valQ_ok axioms=[] ctors=44 types=28 defs=223 thms=71 recs=15 quot=0
 PLC.Div PLC.GD.valQ_ok.match_1_1 axioms=[] ctors=22 types=16 defs=67 thms=4 recs=6 quot=0
 PLC.Div PLC.GD.xOverXp1 axioms=[] ctors=9 types=4 defs=4 thms=0 recs=0 quot=0
+PLC.Identity PLC.Identity.agree_everywhere axioms=[] ctors=19 types=15 defs=86 thms=23 recs=5 quot=0
+PLC.Identity PLC.Identity.distinct axioms=[] ctors=15 types=11 defs=50 thms=6 recs=5 quot=0
+PLC.Identity PLC.Identity.double_scale axioms=[] ctors=12 types=11 defs=52 thms=18 recs=2 quot=0
+PLC.Identity PLC.Identity.doubled axioms=[] ctors=8 types=4 defs=3 thms=0 recs=0 quot=0
+PLC.Identity PLC.Identity.nudge axioms=[] ctors=5 types=4 defs=5 thms=0 recs=0 quot=0
+PLC.Identity PLC.Identity.nudge_mix_self axioms=[] ctors=12 types=11 defs=34 thms=1 recs=1 quot=0
+PLC.Identity PLC.Identity.scaled axioms=[] ctors=8 types=4 defs=4 thms=0 recs=0 quot=0
+PLC.Identity PLC.Identity.two axioms=[] ctors=4 types=3 defs=3 thms=0 recs=0 quot=0
+PLC.Identity PLC.Identity.two_mul_z axioms=[] ctors=11 types=10 defs=47 thms=15 recs=2 quot=0
+PLC.Identity PLC.Identity.zero_add_z axioms=[] ctors=9 types=8 defs=26 thms=4 recs=2 quot=0
 PLC.Conflate PLC.K.add_congr axioms=[] ctors=9 types=8 defs=32 thms=9 recs=2 quot=0
 PLC.Conflate PLC.K.add_sub_cancel axioms=[] ctors=10 types=9 defs=30 thms=4 recs=2 quot=0
 PLC.Conflate PLC.K.add_sub_cancel.match_1_1 axioms=[] ctors=4 types=3 defs=6 thms=0 recs=1 quot=0
@@ -369,5 +379,6 @@ PLC.Conflate PLC.Z.zero_mul axioms=[] ctors=11 types=10 defs=33 thms=4 recs=2 qu
 Plants.Core Plants.by_omega axioms=[propext,Quot.sound] ctors=86 types=70 defs=592 thms=593 recs=25 quot=3
 Plants.Core Plants.by_simp axioms=[propext] ctors=10 types=9 defs=19 thms=10 recs=2 quot=0
 Plants.Core Plants.core_assoc axioms=[propext] ctors=12 types=11 defs=39 thms=22 recs=2 quot=0
+Plants.Identity Plants.fun_identity axioms=[Quot.sound] ctors=19 types=15 defs=87 thms=25 recs=5 quot=3
 Plants.Core Plants.quietly axioms=[Plants.quietly] ctors=4 types=3 defs=2 thms=0 recs=0 quot=0
 Plants.Core Plants.unpaid axioms=[sorryAx] ctors=47 types=40 defs=177 thms=50 recs=11 quot=0

@@ -83,7 +83,18 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
 | K11 | u + v / (u+v)/(1+uv) | uv = 0 | 1/10 + 1/10 |
 | K12 | refuse per division / refuse at the end | anchored divisors | 1/(1/0) |
 
-### 6. A C version (`bench/`)
+### 6. Agreement without identity (`PLC/Identity.lean`)
+
+- **Same readings, two graphs.** `x + x` and `2 × x` are built from different moves and give the same reading for every
+  assignment of the pins and every pin (`agree_everywhere`); they are two graphs (`distinct`). Both carry no axioms.
+- **The step to "one procedure" has a price.** Turning that agreement into an equation between the two procedures
+  takes `funext`, which Lean derives from `Quot.sound`. A plant takes the step (`Plants.fun_identity`) and the audit
+  shows `Quot.sound` on it and on nothing here.
+- **The nudge.** (0; 1), still in value and moving in rate, mixed with itself reads (0; 0) (`nudge_mix_self`). Dual
+  numbers are given an ε with ε² = 0 and derive their product from it; here mix is given and the nudge is one reading
+  among others. The property has a reading as an output; the order of derivation is where the two differ.
+
+### 7. A C version (`bench/`)
 
 - **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
   then one backward sweep.
@@ -114,7 +125,7 @@ work reaches. Some readings:
 |---|---|
 | `PLC/` | the foundation, readings, graphs, division, the ring procedure, conflations |
 | `PLCTac/` | `plring` (writes proofs; never part of one) |
-| `Plants/` | planted faults the gate must flag: `simp`, `omega`, core `Nat.mul_assoc`, `sorry`, an unused axiom |
+| `Plants/` | planted faults the gate must flag: `simp`, `omega`, core `Nat.mul_assoc`, `sorry`, an unused axiom, and `funext` taking agreement to identity (`Quot.sound`) |
 | `Price.lean`, `Audit.lean`, `Leans.lean` | the axiom auditor |
 | `Desk/`, `bench/` | Lean printers; the C tapes, the generators, the comparers |
 | `tools/` | the gate (`check.py`), `casecheck.py`, `wordlint.py`, `ledger.py` |

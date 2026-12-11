@@ -7,3 +7,4 @@ import PLC.Tape
 import PLC.Ring
 import PLC.ZDiv
 import PLC.Div
+import PLC.Identity
