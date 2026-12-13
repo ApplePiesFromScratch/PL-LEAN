@@ -1,0 +1,7 @@
+# toll_words: how each hypothesis, as Lean prints it, is worded in prose. A pattern, then " || ", then words
+# separated by " | ". A new wording is added with the paragraph that needed it (rigor rule 11).
+¬\w+\.still || neither factor is still | is not still | not still | anchored
+Ring\.norm a = PLC\.Ring\.norm b || labels match | matching label | same label
+GD\.valQ env e = PLC\.Said\.ok q || cut a answers | where cut a answers | per-node check answers | an answered value
+GD\.refused \(PLC\.GD\.valQ env e\) = false || the toll paid | cut a answered | toll is that cut a answered
+c\.a x ≠ c\.b x || readings differ

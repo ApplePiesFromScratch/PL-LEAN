@@ -38,7 +38,9 @@ def KEY(R):
             "PLC.K.k6_total_B", "PLC.K.k8_one_pin_same", "PLC.Ring.sound", "PLC.Ring.broken",
             "PLC.Z.no_zero_div", "PLC.GD.valQ_ok", "PLC.GD.backQ_rateQ", "PLC.GD.example_rate",
             "PLC.GD.example_back", "PLC.GD.hidden_refusal",
-            "PLC.Identity.nudge_mix_self", "PLC.Identity.agree_everywhere", "PLC.Identity.distinct"]
+            "PLC.Identity.nudge_mix_self", "PLC.Identity.agree_everywhere", "PLC.Identity.distinct",
+            "PLC.Bridge.crossing", "PLC.Bridge.pays", "PLC.Bridge.witness_differs", "PLC.Bridge.toll_dropped",
+            "PLC.Bridge.stipulated_any", "PLC.Bridge.unpaid", "PLC.Bridge.no_free_crossing"]
     return all(d.get(k) == [] for k in keys)
 
 def mutate(R, f):

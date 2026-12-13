@@ -94,7 +94,24 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
   numbers are given an ε with ε² = 0 and derive their product from it; here mix is given and the nudge is one reading
   among others. The property has a reading as an output; the order of derivation is where the two differ.
 
-### 7. A C version (`bench/`)
+### 7. Bridges, and the toll (`PLC/Bridge.lean`, `tools/tolls.py`)
+
+- **A crossing, described.** Two readings of the same input, a toll, and a proof that the readings agree where the
+  toll is paid (`Crossing`). Where the readings differ the toll is unpaid (`unpaid`), and the toll-free statement
+  fails there (`no_free_crossing`).
+- **Division as one.** Cut A refuses at every division node; cut B reads one ratio at the end and refuses only if the
+  final denominator is still (`cutB`). Where cut A answers, cut B gives the same pair (`crossing`). Put cut B's own
+  test, an anchored final denominator, in the toll's place and the statement fails (`toll_dropped`); 1/(1/0) is the
+  input (`witness_differs`).
+- **Paid by stipulation.** Total division reads the refusal as (0, 0) (`stipulated`), and under the cross-multiplied
+  test (0, 0) reads the same ratio as every pair (`stipulated_any`). All of these carry no axioms.
+- **The toll check.** `#tolls` (in `Price.lean`) has Lean print each theorem's hypotheses as the kernel holds them,
+  into `tolls.txt`. `tools/tolls.py` finds each paragraph that cites a theorem and looks there for a wording of each
+  hypothesis, recorded in `tools/toll_words.txt`. A missing wording is reported as DROPPED; a hypothesis with no
+  recorded wording is reported as UNWORDED, a refusal, since the script cannot say what the prose owes. It reads only
+  paragraphs that cite a theorem by name, and finds a wording, not whether the sentence keeps it as a condition.
+
+### 8. A C version (`bench/`)
 
 - **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
   then one backward sweep.
@@ -127,6 +144,7 @@ work reaches. Some readings:
 | `PLCTac/` | `plring` (writes proofs; never part of one) |
 | `Plants/` | planted faults the gate must flag: `simp`, `omega`, core `Nat.mul_assoc`, `sorry`, an unused axiom, and `funext` taking agreement to identity (`Quot.sound`) |
 | `Price.lean`, `Audit.lean`, `Leans.lean` | the axiom auditor |
+| `Tolls.lean`, `tolls.txt`, `tools/tolls.py`, `tools/toll_words.txt` | each theorem's hypotheses, and the check that prose citing it words them |
 | `Desk/`, `bench/` | Lean printers; the C tapes, the generators, the comparers |
 | `tools/` | the gate (`check.py`), `casecheck.py`, `wordlint.py`, `ledger.py` |
 | `ledger/` | claims sealed before they are run, and the results |

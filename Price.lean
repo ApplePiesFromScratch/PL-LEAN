@@ -130,3 +130,26 @@ elab "#leans " p:ident : command => do
         unless seen.contains c do todo := todo.push c
   let names := outside.toList.map toString |>.toArray.qsort (· < ·)
   logInfo m!"LEANS {names.size}: {String.intercalate " " names.toList}"
+
+/-- `#tolls Prefix`: one line per theorem whose module starts with Prefix, listing its hypotheses: the binders of its
+type whose own type is a proposition, as the kernel holds them (no definition unfolded, so a conclusion `¬ P` or
+`a ≠ b` stays a conclusion). tools/tolls.py compares them with the prose that cites the theorem. -/
+elab "#tolls " p:ident : command => do
+  let env ← getEnv
+  let pre := p.getId
+  let mut rows : Array Name := #[]
+  for (n, ci) in env.constants.toList do
+    if let .thmInfo _ := ci then
+      if pre.isPrefixOf (modOf env n) && !n.isInternal then rows := rows.push n
+  rows := rows.qsort (fun a b => toString a < toString b)
+  for n in rows do
+    let some ci := env.find? n | continue
+    let hs ← liftTermElabM <| Meta.forallTelescope ci.type fun xs _ => do
+      let mut out : Array String := #[]
+      for x in xs do
+        let t ← Meta.inferType x
+        if ← Meta.isProp t then
+          let f ← Meta.ppExpr t
+          out := out.push (" ".intercalate (((toString f).splitOn "\n").map (fun s => s.trimAscii.toString)))
+      return out
+    logInfo m!"TOLL {n} | {" ;; ".intercalate hs.toList}"

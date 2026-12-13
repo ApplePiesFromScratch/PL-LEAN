@@ -1,0 +1,176 @@
+PLC.Bridge.Crossing.mk.inj | ∀ (x : X), toll✝ x → a✝ x = b✝ x ;; ∀ (x : X), toll x → a x = b x ;; { a := a✝, b := b✝, toll := toll✝, pays := pays✝ } = { a := a, b := b, toll := toll, pays := pays }
+PLC.Bridge.Crossing.mk.injEq | ∀ (x : X), toll✝ x → a✝ x = b✝ x ;; ∀ (x : X), toll x → a x = b x
+PLC.Bridge.Crossing.mk.sizeOf_spec | ∀ (x : X), toll x → a x = b x
+PLC.Bridge.Crossing.pays | self.toll x
+PLC.Bridge.crossing | PLC.GD.valQ env e = PLC.Said.ok q
+PLC.Bridge.no_free_crossing | c.a x ≠ c.b x
+PLC.Bridge.pays | PLC.GD.refused (PLC.GD.valQ env e) = false
+PLC.Bridge.stipulated | 
+PLC.Bridge.stipulated_any | 
+PLC.Bridge.toll_dropped | 
+PLC.Bridge.unpaid | c.a x ≠ c.b x
+PLC.Bridge.witness | 
+PLC.Bridge.witness_differs | 
+PLC.G.add.inj | a✝.add b✝ = a.add b
+PLC.G.add.injEq | 
+PLC.G.add.sizeOf_spec | 
+PLC.G.annotV_val | 
+PLC.G.backAcc_back | 
+PLC.G.backV_annot | 
+PLC.G.back_fwd | 
+PLC.G.brecOn.eq | 
+PLC.G.err_at_w1 | 
+PLC.G.err_at_w2 | 
+PLC.G.fwd_v | 
+PLC.G.lit.inj | PLC.G.lit c✝ = PLC.G.lit c
+PLC.G.lit.injEq | 
+PLC.G.lit.sizeOf_spec | 
+PLC.G.mul.inj | a✝.mul b✝ = a.mul b
+PLC.G.mul.injEq | 
+PLC.G.mul.sizeOf_spec | 
+PLC.G.pin.inj | PLC.G.pin j✝ = PLC.G.pin j
+PLC.G.pin.injEq | 
+PLC.G.pin.sizeOf_spec | 
+PLC.G.rate_at_w1 | 
+PLC.G.step | 
+PLC.G.sweep | 
+PLC.G.tape_sweep | 
+PLC.G.x5_rate_backward | 
+PLC.G.x5_rate_forward | 
+PLC.G.x5_value | 
+PLC.GD.add.inj | a✝.add b✝ = a.add b
+PLC.GD.add.injEq | 
+PLC.GD.add.sizeOf_spec | 
+PLC.GD.backQ_rateQ | 
+PLC.GD.brecOn.eq | 
+PLC.GD.div.inj | a✝.div b✝ = a.div b
+PLC.GD.div.injEq | 
+PLC.GD.div.sizeOf_spec | 
+PLC.GD.example_back | 
+PLC.GD.example_rate | 
+PLC.GD.example_value | 
+PLC.GD.hidden_refusal | 
+PLC.GD.lit.inj | PLC.GD.lit c✝ = PLC.GD.lit c
+PLC.GD.lit.injEq | 
+PLC.GD.lit.sizeOf_spec | 
+PLC.GD.mul.inj | a✝.mul b✝ = a.mul b
+PLC.GD.mul.injEq | 
+PLC.GD.mul.sizeOf_spec | 
+PLC.GD.neg_congr | a.weigh b
+PLC.GD.one_mul_weigh | 
+PLC.GD.pin.inj | PLC.GD.pin j✝ = PLC.GD.pin j
+PLC.GD.pin.injEq | 
+PLC.GD.pin.sizeOf_spec | 
+PLC.GD.valQ.eq_def | 
+PLC.GD.valQ_ok | PLC.GD.valQ env e = PLC.Said.ok q
+PLC.Identity.agree_everywhere | 
+PLC.Identity.distinct | 
+PLC.Identity.double_scale | 
+PLC.Identity.nudge_mix_self | 
+PLC.Identity.two_mul_z | 
+PLC.Identity.zero_add_z | 
+PLC.K.add_congr | a.weigh a' ;; b.weigh b'
+PLC.K.add_sub_cancel | 
+PLC.K.k1_agree_binary | a < 3 ;; b < 3 ;; a ≠ 1 ;; b ≠ 1
+PLC.K.k1_differ_half | 
+PLC.K.k2_agree | 
+PLC.K.k2_differ | 
+PLC.K.k3_agree | a + b < 256
+PLC.K.k3_differ | 
+PLC.K.k4_plane_commutes | 
+PLC.K.k4_space_differs | 
+PLC.K.k5_agree_still | a.r = PLC.Z.zero ;; b.r = PLC.Z.zero
+PLC.K.k5_differ | 
+PLC.K.k6_each_group_A | 
+PLC.K.k6_total_B | 
+PLC.K.k7_dot_zero_cross_not | 
+PLC.K.k7_same_unit | 
+PLC.K.k8_one_pin_same | 
+PLC.K.k8_three_pins | 
+PLC.K.mul_congr | a.weigh a' ;; b.weigh b'
+PLC.K.mul_congr.weigh_trans | x.weigh y ;; y.weigh z
+PLC.K.mul_congr_left | a.weigh a'
+PLC.K.succ_sub_succ | 
+PLC.K.weigh_symm | a.weigh b
+PLC.N.add_add_add_comm | 
+PLC.N.add_assoc | 
+PLC.N.add_comm | 
+PLC.N.add_left_cancel | k + a = k + b
+PLC.N.add_right_cancel | a + k = b + k
+PLC.N.add_right_comm | 
+PLC.N.add_zero | 
+PLC.N.left_distrib | 
+PLC.N.mul_assoc | 
+PLC.N.mul_comm | 
+PLC.N.mul_one | 
+PLC.N.mul_zero | 
+PLC.N.one_mul | 
+PLC.N.right_distrib | 
+PLC.N.succ_add | 
+PLC.N.succ_mul | 
+PLC.N.zero_add | 
+PLC.N.zero_mul | 
+PLC.R.mk.inj | { v := v✝, r := r✝ } = { v := v, r := r }
+PLC.R.mk.injEq | 
+PLC.R.mk.sizeOf_spec | 
+PLC.Ring.E.add.inj | a✝.add b✝ = a.add b
+PLC.Ring.E.add.injEq | 
+PLC.Ring.E.add.sizeOf_spec | 
+PLC.Ring.E.atom.inj | PLC.Ring.E.atom i✝ = PLC.Ring.E.atom i
+PLC.Ring.E.atom.injEq | 
+PLC.Ring.E.atom.sizeOf_spec | 
+PLC.Ring.E.brecOn.eq | 
+PLC.Ring.E.lit.inj | PLC.Ring.E.lit c✝ = PLC.Ring.E.lit c
+PLC.Ring.E.lit.injEq | 
+PLC.Ring.E.lit.sizeOf_spec | 
+PLC.Ring.E.mul.inj | a✝.mul b✝ = a.mul b
+PLC.Ring.E.mul.injEq | 
+PLC.Ring.E.mul.sizeOf_spec | 
+PLC.Ring.add_left_comm | 
+PLC.Ring.broken | 
+PLC.Ring.dM_minsert | 
+PLC.Ring.dM_mmul | 
+PLC.Ring.dP_norm | 
+PLC.Ring.dP_padd | 
+PLC.Ring.dP_pinsert | 
+PLC.Ring.dP_pmul | 
+PLC.Ring.dP_tmul | 
+PLC.Ring.mul4 | 
+PLC.Ring.mul_left_comm | 
+PLC.Ring.sound | PLC.Ring.norm a = PLC.Ring.norm b
+PLC.Said.divByStill.sizeOf_spec | 
+PLC.Said.ok.inj | PLC.Said.ok a✝ = PLC.Said.ok a
+PLC.Said.ok.injEq | 
+PLC.Said.ok.sizeOf_spec | 
+PLC.VG.add.inj | a✝.add b✝ = a.add b
+PLC.VG.add.injEq | 
+PLC.VG.add.sizeOf_spec | 
+PLC.VG.brecOn.eq | 
+PLC.VG.lit.sizeOf_spec | 
+PLC.VG.mul.inj | a✝.mul b✝ va✝ vb✝ = a.mul b va vb
+PLC.VG.mul.injEq | 
+PLC.VG.mul.sizeOf_spec | 
+PLC.VG.pin.inj | PLC.VG.pin j✝ = PLC.VG.pin j
+PLC.VG.pin.injEq | 
+PLC.VG.pin.sizeOf_spec | 
+PLC.Z.add_assoc | 
+PLC.Z.add_comm | 
+PLC.Z.add_neg | 
+PLC.Z.add_zero | 
+PLC.Z.assoc_part | 
+PLC.Z.cancel_gap | X = Y ;; X = Y + K
+PLC.Z.left_distrib | 
+PLC.Z.mk.inj | { p := p✝, n := n✝ } = { p := p, n := n }
+PLC.Z.mk.injEq | 
+PLC.Z.mk.sizeOf_spec | 
+PLC.Z.mk_eq | a = c ;; b = d
+PLC.Z.mul_assoc | 
+PLC.Z.mul_comm | 
+PLC.Z.mul_one | 
+PLC.Z.mul_zero | 
+PLC.Z.no_zero_div | ¬x.still ;; ¬y.still
+PLC.Z.prod_succ_ne_zero | 
+PLC.Z.split | p ≠ n
+PLC.Z.succ_ne_zero | 
+PLC.Z.weigh_refl | 
+PLC.Z.zero_mul | 

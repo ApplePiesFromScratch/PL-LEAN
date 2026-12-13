@@ -15,6 +15,10 @@ python3 tools/shlint.py --plant
 lake build
 lake env lean Audit.lean > /tmp/plcore_audit.raw 2>&1
 grep -o "AUDIT.*" /tmp/plcore_audit.raw | sed 's/AUDIT //' > audit.txt   # status: tools/check.py reads audit.txt and requires every key theorem
+lake env lean Tolls.lean > /tmp/plcore_tolls.raw 2>&1
+grep -o "TOLL.*" /tmp/plcore_tolls.raw | sed 's/TOLL //' > tolls.txt   # status: tools/tolls.py checks the extraction before reading it
+python3 tools/tolls.py
+python3 tools/tolls.py --plant
 lake env lean Tests/Ring.lean
 echo "plring tests: true identities proved, false one refused"
 python3 tools/check.py | tee gate.txt   # status: the next line greps gate.txt for the verdict
