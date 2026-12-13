@@ -9,7 +9,8 @@ Lean derives from `Quot.sound`; the gate refuses it here, and `Plants/Identity.l
 its price.
 
 The nudge (0; 1), a reading still in value and moving in rate, mixed with itself reads (0; 0): `nudge_mix_self`. Dual
-numbers are given an ε with ε² = 0 and derive their product from it. Here mix is given, and the nudge is one reading
+numbers are given an ε with ε² = 0 and derive their product from it. In the calculus mix is given, one of the three moves; this file defines it on pairs of signed
+counts (`R.mix`), and the nudge is one reading
 among the others; the property has a reading as an output, and the order of derivation is where the two differ. -/
 namespace PLC
 namespace Identity

@@ -1,6 +1,8 @@
 /-! PLC.Godel: self-reference as a reading that waits on itself, and Gödel as the case where waiting is not allowed.
 
-The general reading. A reading either anchors or is θ, the named refusal (`Rd`). Negation keeps θ (`lnot`), and its
+The general reading. A reading anchors, or the machine refuses it; in the book θ is that refusal, what
+`rate` returns, not a reading. To carry a refusal through propagation this file gives it a constructor, `Rd.theta`
+(`Rd`). Negation keeps θ (`lnot`), and its
 only fixed reading is θ (`lnot_fixed`). Take any table e : A → A → Rd Bool. If some row a lists the diagonal, the
 negation of each sentence's reading of itself, then the row's reading of itself is θ (`diagonal_refuses`). Nothing
 breaks: a table can list its own diagonal, at the price of θ there (`lists_own_diagonal`).

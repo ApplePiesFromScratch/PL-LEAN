@@ -91,7 +91,8 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
   takes `funext`, which Lean derives from `Quot.sound`. A plant takes the step (`Plants.fun_identity`) and the audit
   shows `Quot.sound` on it and on nothing here.
 - **The nudge.** (0; 1), still in value and moving in rate, mixed with itself reads (0; 0) (`nudge_mix_self`). Dual
-  numbers are given an ε with ε² = 0 and derive their product from it; here mix is given and the nudge is one reading
+  numbers are given an ε with ε² = 0 and derive their product from it; in the calculus mix is given, one of the three moves (the Lean defines it on
+  pairs of signed counts, `R.mix`), and the nudge is one reading
   among others. The property has a reading as an output; the order of derivation is where the two differ.
 
 ### 7. Bridges, and the toll (`PLC/Bridge.lean`, `tools/tolls.py`)
@@ -113,7 +114,8 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
 
 ### 8. Self-reference, and Gödel as the case without θ (`PLC/Godel.lean`)
 
-- **A reading that waits on itself is θ.** If a row of any table e : A → A → (Bool or θ) lists the diagonal, the
+- **A reading that waits on itself is refused.** The Lean carries the refusal as a constructor, `Rd.theta`, so it
+  can propagate; in the book θ is what `rate` returns, not a reading. If a row of any table e : A → A → (Bool or θ) lists the diagonal, the
   negation of each sentence's reading of itself, that row reads itself as θ (`diagonal_refuses`). A table can list its
   own diagonal, at that price (`lists_own_diagonal`).
 - **As a process.** Every reading starts at θ and is set one propagation step at a time. The liar is θ at every step

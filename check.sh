@@ -19,6 +19,8 @@ lake env lean Tolls.lean > /tmp/plcore_tolls.raw 2>&1
 grep -o "TOLL.*" /tmp/plcore_tolls.raw | sed 's/TOLL //' > tolls.txt   # status: tools/tolls.py checks the extraction before reading it
 python3 tools/tolls.py
 python3 tools/tolls.py --plant
+python3 tools/projlint.py tools/cuts.txt README.md PLC/*.lean
+python3 tools/projlint.py --plant
 lake env lean Tests/Ring.lean
 echo "plring tests: true identities proved, false one refused"
 python3 tools/check.py | tee gate.txt   # status: the next line greps gate.txt for the verdict

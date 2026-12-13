@@ -1,0 +1,11 @@
+# cuts for projlint: the book's alphabet as the book states it (framework every-number-is-a-rule, Unit 1 and the
+# closing list), and the Lean formalisation's, read from its code.
+cut book: reading readings pair pairs fraction fractions isolate mix rate
+# theta is an output: what rate returns when the reading compared against is still (book Unit 6), so derived here;
+# in the Lean it is a constructor (Rd.theta, Said.divByStill), primitive at that cut
+cut book derived: division divide theta θ
+cut lean code: PLC/*.lean PLCTac/*.lean
+cut lean-core: nat propext quot.sound classical.choice
+cut lean-core derived: funext
+cutword book: book workbook calculus
+cutword lean: lean formalisation formalization kernel gate audit
