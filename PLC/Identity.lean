@@ -8,6 +8,10 @@ the two procedures are one, `(fun env i => fwd env i doubled) = (fun env i => fw
 Lean derives from `Quot.sound`; the gate refuses it here, and `Plants/Identity.lean` takes the step so the audit shows
 its price.
 
+Identity read as stable output under perturbation, an early form of the framework's own, takes the two as one:
+every perturbation of the pins gives the same reading. With the loaded history in the signature, the record of
+moves each graph is built from, they differ (`history_tells`).
+
 The nudge (0; 1), a reading still in value and moving in rate, mixed with itself reads (0; 0): `nudge_mix_self`. Dual
 numbers are given an ε with ε² = 0 and derive their product from it. In the calculus mix is given, one of the three moves; this file defines it on pairs of signed
 counts (`R.mix`), and the nudge is one reading
@@ -42,6 +46,17 @@ theorem agree_everywhere (env : Nat → Z) (i : Nat) : G.fwd env i doubled = G.f
 
 /-- and still two graphs -/
 theorem distinct : doubled ≠ scaled := fun h => G.noConfusion h
+
+/-- the record of moves a graph is built from: its loaded history, counted as mixes -/
+def moves : G → Nat
+  | .pin _ => 0
+  | .lit _ => 0
+  | .add a b => moves a + moves b
+  | .mul a b => moves a + moves b + 1
+
+/-- identity read as stable output under perturbation of the inputs would make the two one (`agree_everywhere`);
+the record of moves tells them apart -/
+theorem history_tells : moves doubled ≠ moves scaled := fun h => Nat.noConfusion h
 
 end Identity
 end PLC

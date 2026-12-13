@@ -45,7 +45,9 @@ def KEY(R):
             "PLC.Godel.lawvere", "PLC.Godel.cantor", "PLC.Godel.first", "PLC.Godel.second",
             "PLC.Godel.lnot_fixed", "PLC.Godel.diagonal_refuses", "PLC.Godel.lists_own_diagonal",
             "PLC.Godel.liar_refuses", "PLC.Godel.grounded_holds", "PLC.Godel.special",
-            "PLC.Godel.collapsed", "PLC.Godel.bool_model"]
+            "PLC.Godel.collapsed", "PLC.Godel.bool_model", "PLC.Identity.history_tells",
+            "PLC.Slash.slash_same", "PLC.Slash.imp_is", "PLC.Slash.neg_is", "PLC.Slash.or_is", "PLC.Slash.and_is",
+            "PLC.Slash.dia_is"]
     return all(d.get(k) == [] for k in keys)
 
 def mutate(R, f):

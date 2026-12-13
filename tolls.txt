@@ -111,6 +111,7 @@ PLC.Godel.special | ∀ (x y : A), e x y ≠ PLC.Godel.Rd.theta
 PLC.Identity.agree_everywhere | 
 PLC.Identity.distinct | 
 PLC.Identity.double_scale | 
+PLC.Identity.history_tells | 
 PLC.Identity.nudge_mix_self | 
 PLC.Identity.two_mul_z | 
 PLC.Identity.zero_add_z | 
@@ -187,6 +188,20 @@ PLC.Said.divByStill.sizeOf_spec |
 PLC.Said.ok.inj | PLC.Said.ok a✝ = PLC.Said.ok a
 PLC.Said.ok.injEq | 
 PLC.Said.ok.sizeOf_spec | 
+PLC.Slash.Pat.mk.inj | { a := a✝, b := b✝, c := c✝ } = { a := a, b := b, c := c }
+PLC.Slash.Pat.mk.injEq | 
+PLC.Slash.Pat.mk.sizeOf_spec | 
+PLC.Slash.W.a.sizeOf_spec | 
+PLC.Slash.W.b.sizeOf_spec | 
+PLC.Slash.W.c.sizeOf_spec | 
+PLC.Slash.and_is | 
+PLC.Slash.dia_is | 
+PLC.Slash.imp_is | 
+PLC.Slash.neg_at | 
+PLC.Slash.neg_is | 
+PLC.Slash.or_is | 
+PLC.Slash.slash_at | 
+PLC.Slash.slash_same | 
 PLC.VG.add.inj | a✝.add b✝ = a.add b
 PLC.VG.add.injEq | 
 PLC.VG.add.sizeOf_spec | 

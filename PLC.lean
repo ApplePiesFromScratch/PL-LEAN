@@ -10,3 +10,4 @@ import PLC.Div
 import PLC.Identity
 import PLC.Bridge
 import PLC.Godel
+import PLC.Slash

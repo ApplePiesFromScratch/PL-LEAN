@@ -90,6 +90,8 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
 - **The step to "one procedure" has a price.** Turning that agreement into an equation between the two procedures
   takes `funext`, which Lean derives from `Quot.sound`. A plant takes the step (`Plants.fun_identity`) and the audit
   shows `Quot.sound` on it and on nothing here.
+- **Identity as stable output.** Read as stable output under perturbation of the inputs, the two graphs are one;
+  the record of moves each is built from, their loaded history, tells them apart (`history_tells`).
 - **The nudge.** (0; 1), still in value and moving in rate, mixed with itself reads (0; 0) (`nudge_mix_self`). Dual
   numbers are given an ε with ε² = 0 and derive their product from it; in the calculus mix is given, one of the three moves (the Lean defines it on
   pairs of signed counts, `R.mix`), and the nudge is one reading
@@ -130,7 +132,21 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
 - **"Lean is invalid", in Lean.** `Plants.lean_invalid` and `Plants.lean_valid` are both proved, from one axiom
   stating false; the audit prints `Plants.decree` on each.
 
-### 9. A C version (`bench/`)
+### 9. One operator (`PLC/Slash.lean`)
+
+- **P / G → Q, built once.** `slash P G` reads, at each of three places, whether P holds at every place the field G
+  reaches from there. The field reaching only the place itself gives P back (`slash_same`).
+- **The connectives as fields.** Implication is `slash` through the field reaching only the place itself, and only
+  where P holds (`imp_is`); not, or and and follow with one given pattern, false everywhere (`neg_is`, `or_is`,
+  `and_is`); necessarily is `slash` through an accessibility field and possibly is not-necessarily-not (`dia_is`).
+  Axiom-free, for every pattern. The framework's `kernel/modal/slash.py` checks the same readings against its modal
+  engine on every frame of its census.
+- **The toll.** A two-valued value space holding false: or and and come from implication by double negation. In
+  intuitionistic logic the connectives are independent (McKinsey, 1939). Prior art: `slash` is the residual of a
+  relation (Ward and Dilworth 1939; Lambek 1958 writes residuation as "/"), and Sheffer (1913) gave one operator for
+  the two-valued connectives.
+
+### 10. A C version (`bench/`)
 
 - **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
   then one backward sweep.
