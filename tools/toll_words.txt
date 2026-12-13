@@ -5,3 +5,11 @@ Ring\.norm a = PLC\.Ring\.norm b || labels match | matching label | same label
 GD\.valQ env e = PLC\.Said\.ok q || cut a answers | where cut a answers | per-node check answers | an answered value
 GD\.refused \(PLC\.GD\.valQ env e\) = false || the toll paid | cut a answered | toll is that cut a answered
 c\.a x ≠ c\.b x || readings differ
+∀ \(x : A\), e a x = PLC\.Godel\.lnot \(e x x\) || lists the diagonal | lists its own diagonal | row a lists
+∀ \(x y : A\), e x y ≠ PLC\.Godel\.Rd\.theta || anchored | forbid θ | θ forbidden | no θ
+∀ \(f : A → B\), ∃ a, ∀ \(x : A\), e a x = f x || reach every map | rows matched by agreement | lists every map
+PLC\.Godel\.Derivable s || derivability conditions
+PLC\.Godel\.Diagonal s g || diagonal sentence
+^s\.Pr g$ || proves g
+^s\.Pr s\.con$ || proves its own consistency
+PLC\.Godel\.lnot x = x || fixed reading

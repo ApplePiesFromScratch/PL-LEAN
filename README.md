@@ -111,7 +111,24 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
   recorded wording is reported as UNWORDED, a refusal, since the script cannot say what the prose owes. It reads only
   paragraphs that cite a theorem by name, and finds a wording, not whether the sentence keeps it as a condition.
 
-### 8. A C version (`bench/`)
+### 8. Self-reference, and Gödel as the case without θ (`PLC/Godel.lean`)
+
+- **A reading that waits on itself is θ.** If a row of any table e : A → A → (Bool or θ) lists the diagonal, the
+  negation of each sentence's reading of itself, that row reads itself as θ (`diagonal_refuses`). A table can list its
+  own diagonal, at that price (`lists_own_diagonal`).
+- **As a process.** Every reading starts at θ and is set one propagation step at a time. The liar is θ at every step
+  (`liar_refuses`); a sentence whose chain ends in a literal anchors and stays (`grounded_holds`). These readings agree
+  with Kripke's least fixed point (1975) on these cases; the primitives differ.
+- **The special case.** With θ forbidden, every entry anchored, no row lists the diagonal (`special`): the shape of
+  Cantor, halting, Tarski and Gödel. Cantor's theorem is derived from it (`cantor`).
+- **Gödel in his own terms, for comparison.** With the derivability conditions and a diagonal sentence as the stated
+  toll, a frame that proves g proves false (`first`), and a frame that proves its own consistency proves false
+  (`second`). A frame where everything is proved meets every condition (`collapsed`); a frame over Bool meets them
+  and leaves false unproved (`bool_model`). All axiom-free. Instantiating a frame to Lean itself is not done.
+- **"Lean is invalid", in Lean.** `Plants.lean_invalid` and `Plants.lean_valid` are both proved, from one axiom
+  stating false; the audit prints `Plants.decree` on each.
+
+### 9. A C version (`bench/`)
 
 - **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
   then one backward sweep.

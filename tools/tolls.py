@@ -57,9 +57,18 @@ def cited(para, names):
                 found.add(n)
     return found
 
+def declared(pat="PLC/*.lean"):
+    """theorem names written by hand; generated lemmas and structure fields are not cited as results"""
+    out = set()
+    for f in glob.glob(pat):
+        out |= set(re.findall(r"^\s*theorem\s+([^\s:(\[{]+)", open(f, encoding="utf-8").read(), re.M))
+    return out | {"thm"}
+
+DECLARED = declared()
+
 def check(files, tolls, words, skip_table=True):
     flags, paid, tables = [], 0, 0
-    names = [n for n, h in tolls.items() if h and not re.search(r"\.(inj|injEq|sizeOf_spec)$", n)]
+    names = [n for n, h in tolls.items() if h and n.split(".")[-1] in DECLARED]
     for f in files:
         text = open(f, encoding="utf-8").read()
         for line, para in paragraphs(f, text):
@@ -68,7 +77,7 @@ def check(files, tolls, words, skip_table=True):
                 if skip_table and rows and all("&" in l for l in rows):
                     tables += 1
                     continue
-                low = para.lower()
+                low = " ".join(para.lower().split())   # a wording may wrap across lines
                 for h in tolls[n]:
                     ws = [w for p, ws in words if p.search(h) for w in ws]
                     if not ws:
@@ -100,9 +109,13 @@ def main(argv):
         tolls2 = dict(tolls); tolls2["Planted.thm"] = ["a ⊑ b"]
         f1, _, _ = check([p1], tolls, words)
         f2, _, _ = check([p2], tolls2, words)
-        ok = any("DROPPED" in x for x in f1) and any("UNWORDED" in x for x in f2)
+        p3 = os.path.join(d, "wrapped.md")
+        open(p3, "w").write("If neither factor is\nstill, the product is not still (`PLC.Z.no_zero_div`).\n")
+        f3, _, _ = check([p3], tolls, words)
+        ok = any("DROPPED" in x for x in f1) and any("UNWORDED" in x for x in f2) and not f3
         print("tolls plants:", "dropped toll caught;" if f1 else "dropped toll MISSED;",
-              "unworded hypothesis caught" if f2 else "unworded hypothesis MISSED")
+              "unworded hypothesis caught;" if f2 else "unworded hypothesis MISSED;",
+              "wrapped wording read" if not f3 else "wrapped wording MISSED")
         return 0 if ok else 1
     files = argv or (["README.md"] + sorted(glob.glob("PLC/*.lean")))
     flags, paid, tables = check(files, tolls, words)

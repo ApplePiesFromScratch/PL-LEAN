@@ -29,7 +29,8 @@ def A4(R):
     return ("propext" in d.get("Plants.core_assoc", []) and "propext" in d.get("Plants.by_simp", [])
             and "propext" in d.get("Plants.by_omega", []) and "sorryAx" in d.get("Plants.unpaid", [])
             and d.get("Plants.quietly") == ["Plants.quietly"]
-            and "Quot.sound" in d.get("Plants.fun_identity", []))
+            and "Quot.sound" in d.get("Plants.fun_identity", [])
+            and d.get("Plants.lean_invalid") == ["Plants.decree"] and d.get("Plants.lean_valid") == ["Plants.decree"])
 def KEY(R):
     d = {r["name"]: r["ax"] for r in R}
     keys = ["PLC.G.back_fwd", "PLC.G.fwd_v", "PLC.G.backAcc_back", "PLC.G.sweep", "PLC.G.x5_rate_backward",
@@ -40,7 +41,11 @@ def KEY(R):
             "PLC.GD.example_back", "PLC.GD.hidden_refusal",
             "PLC.Identity.nudge_mix_self", "PLC.Identity.agree_everywhere", "PLC.Identity.distinct",
             "PLC.Bridge.crossing", "PLC.Bridge.pays", "PLC.Bridge.witness_differs", "PLC.Bridge.toll_dropped",
-            "PLC.Bridge.stipulated_any", "PLC.Bridge.unpaid", "PLC.Bridge.no_free_crossing"]
+            "PLC.Bridge.stipulated_any", "PLC.Bridge.unpaid", "PLC.Bridge.no_free_crossing",
+            "PLC.Godel.lawvere", "PLC.Godel.cantor", "PLC.Godel.first", "PLC.Godel.second",
+            "PLC.Godel.lnot_fixed", "PLC.Godel.diagonal_refuses", "PLC.Godel.lists_own_diagonal",
+            "PLC.Godel.liar_refuses", "PLC.Godel.grounded_holds", "PLC.Godel.special",
+            "PLC.Godel.collapsed", "PLC.Godel.bool_model"]
     return all(d.get(k) == [] for k in keys)
 
 def mutate(R, f):

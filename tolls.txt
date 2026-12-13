@@ -63,6 +63,51 @@ PLC.GD.pin.injEq |
 PLC.GD.pin.sizeOf_spec | 
 PLC.GD.valQ.eq_def | 
 PLC.GD.valQ_ok | PLC.GD.valQ env e = PLC.Said.ok q
+PLC.Godel.Derivable.d1 | PLC.Godel.Derivable s ;; s.Pr a
+PLC.Godel.Derivable.d2 | PLC.Godel.Derivable s
+PLC.Godel.Derivable.d3 | PLC.Godel.Derivable s
+PLC.Godel.Derivable.k | PLC.Godel.Derivable s
+PLC.Godel.Derivable.mp | PLC.Godel.Derivable s ;; s.Pr (s.imp a b) ;; s.Pr a
+PLC.Godel.Derivable.sx | PLC.Godel.Derivable s
+PLC.Godel.Diagonal.back | PLC.Godel.Diagonal s g
+PLC.Godel.Diagonal.fwd | PLC.Godel.Diagonal s g
+PLC.Godel.Frame.mk.inj | { S := S✝, imp := imp✝, bot := bot✝, box := box✝, Pr := Pr✝ } = { S := S, imp := imp, bot := bot, box := box, Pr := Pr }
+PLC.Godel.Frame.mk.injEq | 
+PLC.Godel.Frame.mk.sizeOf_spec | 
+PLC.Godel.Rd.ok.inj | PLC.Godel.Rd.ok a✝ = PLC.Godel.Rd.ok a
+PLC.Godel.Rd.ok.injEq | 
+PLC.Godel.Rd.ok.sizeOf_spec | 
+PLC.Godel.Rd.theta.sizeOf_spec | 
+PLC.Godel.Sen.lit.inj | PLC.Godel.Sen.lit b✝ = PLC.Godel.Sen.lit b
+PLC.Godel.Sen.lit.injEq | 
+PLC.Godel.Sen.lit.sizeOf_spec | 
+PLC.Godel.Sen.neg.inj | PLC.Godel.Sen.neg i✝ = PLC.Godel.Sen.neg i
+PLC.Godel.Sen.neg.injEq | 
+PLC.Godel.Sen.neg.sizeOf_spec | 
+PLC.Godel.bcomb | PLC.Godel.Derivable s
+PLC.Godel.bool_derivable | 
+PLC.Godel.bool_k | 
+PLC.Godel.bool_model | 
+PLC.Godel.bool_mp | PLC.Godel.bimp a b = true ;; a = true
+PLC.Godel.bool_s | 
+PLC.Godel.boxmono | PLC.Godel.Derivable s ;; s.Pr (s.imp a b)
+PLC.Godel.cantor | 
+PLC.Godel.collapsed | 
+PLC.Godel.contra | PLC.Godel.Derivable s ;; s.Pr (s.imp x c)
+PLC.Godel.diagonal_refuses | ∀ (x : A), e a x = PLC.Godel.lnot (e x x)
+PLC.Godel.first | PLC.Godel.Derivable s ;; PLC.Godel.Diagonal s g ;; s.Pr g
+PLC.Godel.grounded_holds | 
+PLC.Godel.grounded_one | 
+PLC.Godel.hs | PLC.Godel.Derivable s ;; s.Pr (s.imp a b) ;; s.Pr (s.imp b c)
+PLC.Godel.lawvere | ∀ (f : A → B), ∃ a, ∀ (x : A), e a x = f x
+PLC.Godel.liar_refuses | 
+PLC.Godel.lift | PLC.Godel.Derivable s ;; s.Pr b
+PLC.Godel.lists_own_diagonal | 
+PLC.Godel.lnot_fixed | PLC.Godel.lnot x = x
+PLC.Godel.lnot_ok | 
+PLC.Godel.sapp | PLC.Godel.Derivable s ;; s.Pr (s.imp y (s.imp p q)) ;; s.Pr (s.imp y p)
+PLC.Godel.second | PLC.Godel.Derivable s ;; PLC.Godel.Diagonal s g ;; s.Pr s.con
+PLC.Godel.special | ∀ (x y : A), e x y ≠ PLC.Godel.Rd.theta
 PLC.Identity.agree_everywhere | 
 PLC.Identity.distinct | 
 PLC.Identity.double_scale | 
