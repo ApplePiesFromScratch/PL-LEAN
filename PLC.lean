@@ -11,3 +11,4 @@ import PLC.Identity
 import PLC.Bridge
 import PLC.Godel
 import PLC.Slash
+import PLC.StmtPrice
