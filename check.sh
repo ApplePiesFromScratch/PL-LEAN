@@ -19,6 +19,9 @@ lake env lean Tolls.lean > /tmp/plcore_tolls.raw 2>&1
 grep -o "TOLL.*" /tmp/plcore_tolls.raw | sed 's/TOLL //' > tolls.txt   # status: tools/tolls.py checks the extraction before reading it
 python3 tools/tolls.py
 python3 tools/tolls.py --plant
+lake env lean IffUse.lean > /tmp/plcore_iffuse.raw 2>&1
+grep -o "IFF .*" /tmp/plcore_iffuse.raw | sed 's/IFF //' > iffuse.txt   # status: tools/iffuse.py refuses an empty or unread list
+python3 tools/iffuse.py
 python3 tools/projlint.py tools/cuts.txt README.md PLC/*.lean
 python3 tools/projlint.py --plant
 lake env lean Tests/Ring.lean

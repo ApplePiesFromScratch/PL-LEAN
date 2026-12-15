@@ -6,7 +6,9 @@ def rows(path="audit.txt"):
     for line in open(path):
         m = re.match(r"(\S+) (\S+) axioms=\[([^\]]*)\] ctors=(\d+)", line)
         if m:
-            out.append(dict(mod=m[1], name=m[2], ax=[a for a in m[3].split(",") if a], ctors=int(m[4])))
+            r = dict(mod=m[1], name=m[2], ax=[a for a in m[3].split(",") if a], ctors=int(m[4]))
+            r.update({k: int(v) for k, v in re.findall(r"(types|defs|thms|recs|quot)=(\d+)", line)})
+            out.append(r)
     return out
 
 def declared(globpat="PLC/*.lean"):
@@ -47,8 +49,25 @@ def KEY(R):
             "PLC.Godel.liar_refuses", "PLC.Godel.grounded_holds", "PLC.Godel.special",
             "PLC.Godel.collapsed", "PLC.Godel.bool_model", "PLC.Identity.history_tells",
             "PLC.Slash.slash_same", "PLC.Slash.imp_is", "PLC.Slash.neg_is", "PLC.Slash.or_is", "PLC.Slash.and_is",
-            "PLC.Slash.dia_is"]
+            "PLC.Slash.dia_is", "PLC.StmtPrice.maxN_eq_max", "PLC.StmtPrice.minN_eq_min",
+            "PLC.StmtPrice.max_add_min_via_bridge", "PLC.StmtPrice.equiv_cond", "PLC.StmtPrice.not_equiv_uncond",
+            "PLC.StmtPrice.not_endonly_eq_valQ", "PLC.StmtPrice.equiv_fwd_back5", "PLC.StmtPrice.equiv_rate_back",
+            "PLC.StmtPrice.not_s_rate_uncond", "PLC.StmtPrice.not_s_back_uncond"]
     return all(d.get(k) == [] for k in keys)
+
+def BARS(R):
+    """PLC.StmtPrice's bars L1, L2, L7, read from the audit"""
+    d = {r["name"]: r for r in R}
+    g = lambda n: d.get(n, {})
+    bridges = ["PLC.StmtPrice.maxN_eq_max", "PLC.StmtPrice.minN_eq_min", "PLC.StmtPrice.max_add_min_via_bridge"]
+    L1 = all(g(n).get("ax") == [] for n in bridges) and g("PLC.StmtPrice.max_add_min_via_bridge").get("thms", 99) < 73
+    L2 = g("Plants.stmtprice_maxN_eq_max_funext").get("ax") == ["Quot.sound"]
+    t = g("PLC.StmtPrice.maxN_add_minN")
+    L7 = (t.get("ax"), t.get("thms"), t.get("defs"), t.get("quot")) == ([], 10, 34, 0)
+    return L1 and L2 and L7
+
+def plant_bill(r):
+    if r["name"] == "PLC.StmtPrice.max_add_min_via_bridge": r["thms"] = 73
 
 def mutate(R, f):
     R = [dict(r) for r in R]
@@ -72,6 +91,7 @@ CHECKS = [("A1 every PLC declaration written by hand: no axioms", A1, lambda R: 
            lambda R: NOTAC("theorem t : 1 = 1 := by simp")),
           ("A3 key theorems present and axiom-free", KEY, lambda R: KEY(mutate(R, plant_drop))),
           ("A4 planted faults flagged", A4, lambda R: A4(mutate(R, plant_hide))),
+          ("B1 StmtPrice bars L1, L2, L7 hold in the audit", BARS, lambda R: BARS(mutate(R, plant_bill))),
           ("R3 normal forms in no claim outside Ring.lean", lambda R: NOLABEL(),
            lambda R: NOLABEL({"x.lean": "theorem t : Ring.norm e = Ring.norm f := rfl"}))]
 

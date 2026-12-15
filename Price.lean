@@ -153,3 +153,34 @@ elab "#tolls " p:ident : command => do
           out := out.push (" ".intercalate (((toString f).splitOn "\n").map (fun s => s.trimAscii.toString)))
       return out
     logInfo m!"TOLL {n} | {" ;; ".intercalate hs.toList}"
+
+/-- `#iffuse Prefix`: one line per theorem whose module starts with Prefix and whose proof term is `Iff.intro mp mpr`
+under its binders: does each direction's proof use its premise? A direction that does not proves its side alone, and
+any two true (or two false) statements are joined that way. A proof whose term is not `Iff.intro` at the head (a
+lemma applied, `Iff.rfl`) is listed as NOTREAD. tools/iffuse.py reads the lines. -/
+def iffDirs (e : Expr) : MetaM (Option (Bool × Bool)) := do
+  let e ← instantiateMVars e
+  Meta.lambdaTelescope e fun _ body => do
+    let body := body.headBeta
+    if body.isAppOfArity ``Iff.intro 4 then
+      let uses (d : Expr) : Bool := match d with
+        | .lam _ _ b _ => b.hasLooseBVar 0
+        | _ => true
+      return some (uses (body.getArg! 2), uses (body.getArg! 3))
+    else return none
+
+elab "#iffuse " p:ident : command => do
+  let env ← getEnv
+  let pre := p.getId
+  let mut rows : Array Name := #[]
+  for (n, ci) in env.constants.toList do
+    if let .thmInfo t := ci then
+      if pre.isPrefixOf (modOf env n) && !n.isInternal then
+        let ty ← liftTermElabM <| Meta.forallTelescope t.type fun _ c => pure c
+        if ty.isAppOfArity ``Iff 2 then rows := rows.push n
+  rows := rows.qsort (fun a b => toString a < toString b)
+  for n in rows do
+    let some (.thmInfo t) := env.find? n | continue
+    match ← liftTermElabM (iffDirs t.value) with
+    | some (a, b) => logInfo m!"IFF {n} forward={if a then "uses" else "UNUSED"} backward={if b then "uses" else "UNUSED"}"
+    | none => logInfo m!"IFF {n} NOTREAD"

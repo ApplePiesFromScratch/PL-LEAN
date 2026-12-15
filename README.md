@@ -146,7 +146,25 @@ Each conflation is two operations that agree on a narrow alphabet (proved) and d
   relation (Ward and Dilworth 1939; Lambek 1958 writes residuation as "/"), and Sheffer (1913) gave one operator for
   the two-valued connectives.
 
-### 10. A C version (`bench/`)
+### 10. What a bridge between two statements costs (`PLC/StmtPrice.lean`, from Baxter's lab)
+
+- **A bridge, priced.** Two statements are bridged when both implications are proved, each direction using its
+  premise, on a stated cut; the audit bills each bridge. A bridge is not identity: the valQ and nd forms of
+  (a/b)·b = a are bridged where the divisor is not still (`equiv_cond`) and split without that cut, at the input
+  where one refuses and the other answers (`not_equiv_uncond`).
+- **Two real pairs.** The forward rate and the back sweep of x⁵ weigh 5x⁴ for every input, bridged through
+  `G.back_fwd` (`equiv_fwd_back5`); the rate and the back sweep of x/(x+1) weigh 1/(x+1)² where x+1 is not still,
+  bridged through `GD.backQ_rateQ` (`equiv_rate_back`). Without the cut both forms are false, and two false forms
+  are bridged by their falsity alone (`equiv_uncond_vacuous`), billed like the rest.
+- **Baxter's recursion and core's max.** `maxN_eq_max` reads core's max at every input, axiom-free; the step to
+  equal functions costs `Quot.sound` (`Plants.stmtprice_maxN_eq_max_funext`). Read through the bridge, max + min =
+  a + b bills 39 theorems and no axioms, against 73 and `propext` through core's lemmas.
+- **The premise check.** `#iffuse` (in `Price.lean`) prints, for every ↔ in PLC, whether each direction uses its
+  premise; `tools/iffuse.py` refuses a direction that does not, since any two true statements are joined that way.
+  The plant `Plants.iff_unlinked` must be caught. It reads whether a premise is used, not what for. The bars L1, L2
+  and L7 are read from the audit by the gate (check B1).
+
+### 11. A C version (`bench/`)
 
 - **`tape.c`.** A graph as a tape in post-order, with int64 readings, no heap and no float: forward rates per pin,
   then one backward sweep.
@@ -179,6 +197,7 @@ work reaches. Some readings:
 | `PLCTac/` | `plring` (writes proofs; never part of one) |
 | `Plants/` | planted faults the gate must flag: `simp`, `omega`, core `Nat.mul_assoc`, `sorry`, an unused axiom, and `funext` taking agreement to identity (`Quot.sound`) |
 | `Price.lean`, `Audit.lean`, `Leans.lean` | the axiom auditor |
+| `IffUse.lean`, `iffuse.txt`, `tools/iffuse.py` | every ↔ in PLC, and whether each direction uses its premise |
 | `Tolls.lean`, `tolls.txt`, `tools/tolls.py`, `tools/toll_words.txt` | each theorem's hypotheses, and the check that prose citing it words them |
 | `Desk/`, `bench/` | Lean printers; the C tapes, the generators, the comparers |
 | `tools/` | the gate (`check.py`), `casecheck.py`, `wordlint.py`, `ledger.py` |

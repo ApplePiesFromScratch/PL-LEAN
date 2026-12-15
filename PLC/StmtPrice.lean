@@ -1,67 +1,48 @@
 import PLC.Div
 import PLC.Learn
 import PLCTac
-import Price
-/-! PLC.StmtPrice (ported 2026-12-15 from Baxter's lab StmtPrice v2.1): the Lean half of StmtPrice v2.
+/-! PLC.StmtPrice (ported 2026-12-15 from Baxter's lab, StmtPrice v2.1): what a bridge between two statements costs.
 
-StmtPrice prices the step from "a checker accepted a proof" to "two statements
-are the same claim": both implications proved, axioms on the equivalence
-audited, distinctions billed by Price.lean's counter. v1 (../stmtprice/) priced
-the doubling equivalence and refused the a*a=a plant. The torture test
-(../stmtprice/TORTURE.md) found 12 kills in the Python mirror; v2's mirror
-(../stmtprice2.py) restated the discipline. This file is the Lean side of that
-restatement: the maxN bridge the torture test left OPEN, refusal-aware
-statement forms mirroring v2's REFUSE reading, and two fresh real pairs billed.
+StmtPrice prices the step from "a checker accepted a proof" to "this statement is bridged to that one": both
+implications proved, each direction routed through the other side's premise, on a stated cut; the axioms on the
+bridge audited; the distinctions billed by Price.lean's counter (`audit.txt`). A bridge is not identity. Two
+statements bridged on a cut can split off it (`not_equiv_uncond`), and two false statements are bridged by their
+falsity alone (`equiv_uncond_vacuous`). The gate reads every ↔ in PLC and refuses one whose direction does not use
+its premise (`#iffuse`, tools/iffuse.py), since any two true statements are "equivalent" that way.
 
 V = PLC statements over Z / Nat / GD graphs (PLC.Z, PLC.Graph, PLC.Div, PLC.Learn).
-G = proof of both implications (Iff.intro) or a named witness against them,
-    plus the Price bill on every theorem.
-θ = grid agreement is refused as identity; a refusal (divByStill) is a reading,
-    and one-refuse splits a pair exactly as in the v2 mirror.
+G = a proof of both implications, each using its premise, or a named witness against them, plus the bill.
+θ = agreement on a grid is not read as identity. The Lean carries a refusal as a constructor (`divByStill`) so it
+    can propagate; in the book θ is what `rate` returns, not a reading. Two forms split where one refuses and the
+    other answers. Where both refuse, neither has a reading, so that input gives no agreement to count.
 
-Sealed bars (written before the proofs, RIGOR 2):
- L1 Bridge: maxN_eq_max and minN_eq_min proved. Claim under test: the bridge
-    route to max+min=a+b (own recursion + bridges) bills fewer thms than the
-    core-lemma route (73 thms, [propext], torture F3) and no axioms.
-    Falsifier: any bridge theorem bills an axiom, or via_bridge thms >= 73.
-    Note recorded before the run: core's Nat.succ_max_succ / Nat.succ_min_succ
-    themselves depend on propext (checked 2026-12-14); the succ-succ steps
-    below are therefore proved from Nat.max_def/min_def + decidable case
-    split, whose pieces (Nat.succ_le_succ, Nat.le_of_succ_le_succ, ite_eq_*)
-    are axiom-free. If the bridges still bill propext, L1 dies as stated.
- L2 funext bridge: maxN = Nat.max bills Quot.sound (function equality is
-    Quot-funded in Lean core, torture F3). Falsifier: axioms=[] (then funext
-    is free here; report as found).
- L3 Refusal pair (divMul = (pin0/pin1)*pin1 vs pin0): S1c (valQ form, cut
-    ¬still (env 1)) and S2c (nd form, same cut) proved, equiv_cond proved;
-    S2u (nd form, no cut) proved; ¬S1u with witness env ≡ zero (valQ refuses
-    there, decide-checked); ¬(S1u ↔ S2u). Falsifier: S1u provable — guarded
-    by the decide witness refused (valQ env0 divMul) = true.
- L4 End-only plant: endOnly (refusal checked only at the end, on the nd
-    bottom) agrees with valQ wherever valQ answers (endOnly_agrees_on_ok),
-    yet answers ok on GD.hidden where valQ refuses; ¬(∀ env e, endOnly =
-    valQ). Falsifier: endOnly refuses on hidden (rfl/decide guards).
- L5 Real pair R1 (PLC.Learn x5): S_fwd5 (fwd rate weighs 5x^4) and S_back5
-    (back sweep weighs 5x^4) proved for every env, equiv proved; anchors at
-    env=at4 recover 1280, agreeing with PLC.Learn's own decide proofs
-    (two cuts, same reading). Sign anchor checked numerically before the
-    component shows were trusted: rate at x=4 is 1280 = 5*4^4.
-    Falsifier: a component show fails plring, or an anchor disagrees.
- L6 Real pair R2 (PLC.Div x/(x+1)): S_rate and S_back (rate weighs
-    1/(x+1)^2 on the ¬still (x+1) cut, forward and backward forms) proved,
-    equiv proved; ¬S_rate_uncond and ¬S_back_uncond (witness env ≡ negOf 1,
-    where x+1 is still); the vacuous equivalence of the two false
-    unconditional forms proved and billed — equivalence is not truth, priced.
-    Sign anchors: at x=2 top weighs 1, bottom weighs 9 (rate 1/9).
-    Falsifier: an unconditional form provable (decide/rfl refusal guards).
- L7 Copied maxN_add_minN (verbatim from StmtPriceTorture.lean) bills
-    10 thms / 34 defs / quot 0 / axioms [] — reproduction of the torture
-    bill. Falsifier: any drift (bill sensitivity to file context).
+Bars L1 to L7 were stated in Baxter's lab before the proofs. That seal is not in this repository's ledger, so here
+they are checks: tools/check.py reads each one from audit.txt.
+ L1 Bridge: maxN_eq_max and minN_eq_min proved. The bridge route to max + min = a + b (own recursion + bridges)
+    bills fewer theorems than the core-lemma route (73 theorems, [propext]) and no axioms. Core's
+    Nat.succ_max_succ and Nat.succ_min_succ depend on propext, so the succ-succ steps here are proved from
+    Nat.max_def / Nat.min_def and a decidable split on a ≤ b, whose pieces are axiom-free. Killed if a bridge
+    theorem bills an axiom, or the bridge route bills 73 theorems or more.
+ L2 funext bridge: maxN = Nat.max as functions bills Quot.sound (Plants.stmtprice_maxN_eq_max_funext). Killed if
+    it bills no axiom.
+ L3 Refusal pair (divMul = (pin0/pin1)*pin1 against pin0): S1c (valQ form, cut ¬still (env 1)) and S2c (nd form,
+    same cut) proved and bridged (equiv_cond); S2u (nd form, no cut) proved; ¬S1u with the witness env ≡ zero,
+    where valQ refuses; ¬(S1u ↔ S2u). Killed if S1u is provable.
+ L4 End-only reading: endOnly (refusal checked only at the end, on the nd bottom) agrees with valQ wherever valQ
+    answers (endOnly_agrees_on_ok), yet answers on GD.hidden where valQ refuses; ¬(∀ env e, endOnly = valQ).
+    Killed if endOnly refuses on hidden.
+ L5 Pair R1 (PLC.Learn x5): S_fwd5 (the forward rate weighs 5x^4) and S_back5 (the back sweep weighs 5x^4), for
+    every env, bridged through G.back_fwd. At env = at4 both give 1280, as PLC.Learn's decide proofs do. Killed if
+    a component step fails plring, or an anchor disagrees.
+ L6 Pair R2 (PLC.Div x/(x+1)): S_rate and S_back (the rate weighs 1/(x+1)^2 on the cut ¬still (x+1)), bridged
+    through GD.backQ_rateQ; ¬S_rate_uncond and ¬S_back_uncond with the witness env ≡ negOf 1, where x+1 is still;
+    the two false unconditional forms bridged by falsity alone, and billed. At x = 2 the top weighs 1 and the bottom
+    9 (rate 1/9). Killed if an unconditional form is provable.
+ L7 maxN_add_minN (verbatim from Baxter's StmtPriceTorture.lean) bills 10 theorems, 34 definitions, no quotient
+    and no axiom, as in the torture run. Killed by any drift.
 
-Component expansions in `show` lines were machine-generated (mimicking
-PLC.Z/PLC.Graph reduction exactly) and numerically verified at concrete
-points before use; each is closed by plring. Signs were derived or
-anchor-checked (L5/L6), per the SIGN-SLIP self-rule.
+The component expansions in the `show` lines were machine-generated to follow PLC.Z and PLC.Graph's reduction, and
+each is closed by plring. Signs were derived or checked at an anchor (L5, L6).
 -/
 namespace PLC.StmtPrice
 
@@ -144,10 +125,10 @@ theorem max_add_min_via_bridge (a b : Nat) : max a b + min a b = a + b := by
 
 divMul reads (a/b)*b against a. The valQ form refuses at a still divisor
 (per-node, as PLC.Div); the nd form defers the ratio and reads through.
-On the ¬still cut the forms match (equiv_cond, routed through
-GD.valQ_ok). Unconditionally they split: S2u holds everywhere, S1u is
-refused at env ≡ zero. This mirrors the v2 mirror's REFUSE reading:
-one-refuse is a splitting witness, both-refuse is agreement. -/
+On the ¬still cut the forms are bridged (equiv_cond, routed through
+GD.valQ_ok). Unconditionally they split: S2u holds everywhere, while the valQ
+form refuses at env ≡ zero and the nd form answers there. One form refusing
+where the other answers is the splitting witness. -/
 
 def divMul : GD := GD.mul (GD.div (GD.pin 0) (GD.pin 1)) (GD.pin 1)
 
@@ -172,7 +153,7 @@ theorem valQ_divMul (env : Nat → Z) (h : ¬ Z.still (env 1)) :
 def S1c : Prop := ∀ env : Nat → Z, ¬ Z.still (env 1) →
   ∃ q, GD.valQ env divMul = .ok q ∧ GD.sameRatio q (env 0, Z.one)
 
-/-- S2c: nd form of the same claim, same cut -/
+/-- S2c: the nd form, on the same cut as S1c -/
 def S2c : Prop := ∀ env : Nat → Z, ¬ Z.still (env 1) →
   Z.weigh (G.val env (GD.nd divMul).1 * Z.one) (env 0 * G.val env (GD.nd divMul).2)
 
@@ -195,7 +176,7 @@ theorem s2c : S2c := by
   rw [Z.mul_one ((env 0 * Z.one) * env 1), h1, h2]
   exact Z.weigh_refl _
 
-/-- the priced equivalence on the cut: valQ form ↔ nd form.
+/-- the bridge on the cut: valQ form ↔ nd form.
     Forward routes through GD.valQ_ok (answered value = nd pair, bottom
     anchored); backward routes through valQ_divMul. -/
 theorem equiv_cond : S1c ↔ S2c := by
@@ -278,7 +259,8 @@ theorem not_endonly_eq_valQ : ¬ (∀ env e, endOnly env e = GD.valQ env e) := b
 
 Learn.x5_rate_forward / x5_rate_backward decide the rate at env=at4.
 Here both forms are stated for every env and proved: forward by stepwise
-mix-weighs, backward by G.back_fwd. The equivalence stands on back_fwd. -/
+mix-weighs, backward by G.back_fwd. The bridge between them goes through
+back_fwd in each direction, using its premise. -/
 
 theorem fwd_x2_r (env : Nat → Z) :
     Z.weigh (G.fwd env 0 (G.mul (G.pin 0) (G.pin 0))).r (Z.ofNat 2 * env 0) := by
@@ -365,9 +347,16 @@ theorem s_back5 : S_back5 := by
   rw [G.back_fwd]
   exact K.mul_congr.weigh_trans (GD.one_mul_weigh _) (s_fwd5 env)
 
-/-- the priced equivalence: backward form stands on G.back_fwd + s_fwd5 -/
-theorem equiv_fwd_back5 : S_fwd5 ↔ S_back5 :=
-  ⟨fun _ => s_back5, fun _ => s_fwd5⟩
+/-- the bridge: each direction carries its premise across G.back_fwd -/
+theorem equiv_fwd_back5 : S_fwd5 ↔ S_back5 := by
+  constructor
+  · intro hf env
+    rw [G.back_fwd]
+    exact K.mul_congr.weigh_trans (GD.one_mul_weigh _) (hf env)
+  · intro hb env
+    have k := hb env
+    rw [G.back_fwd] at k
+    exact K.mul_congr.weigh_trans (K.weigh_symm (GD.one_mul_weigh _)) k
 
 /-- anchors: the general theorems specialised at at4 recover Learn's
     decide-proved 1280 (two cuts, same reading) -/
@@ -384,8 +373,8 @@ forms are stated for every env on the ¬still (x+1) cut: rateQ by direct
 computation (fwd/val of the nd graphs reduce to Z expressions whose
 weighs are ring steps), backQ by GD.backQ_rateQ. Unconditionally both
 forms are false (refusal at env ≡ negOf 1, where x+1 is still), and
-their equivalence holds vacuously — billed below, because equivalence
-is not truth and the price record should say so. -/
+they are bridged by their falsity alone, which is billed below: a bridge
+is not truth. -/
 
 theorem still_d1 (env : Nat → Z) (h : ¬ Z.still (env 0 + Z.one)) :
     ¬ Z.still (env 0 * Z.one + Z.one * Z.one) := by
@@ -464,9 +453,23 @@ theorem s_back : S_back := by
   refine ⟨(t', b), ht', ?_⟩
   exact K.mul_congr.weigh_trans (K.mul_congr hweigh (Z.weigh_refl _)) hsr
 
-/-- the priced equivalence: backQ form stands on s_rate + GD.backQ_rateQ -/
-theorem equiv_rate_back : S_rate ↔ S_back :=
-  ⟨fun _ => s_back, fun _ => s_rate⟩
+/-- the bridge: forward carries the rate's ratio to the back sweep through
+    GD.backQ_rateQ; backward reaches rateQ on the cut and carries the back
+    sweep's ratio back across the same weigh -/
+theorem equiv_rate_back : S_rate ↔ S_back := by
+  constructor
+  · intro hr env h
+    obtain ⟨q, hq, hsr⟩ := hr env h
+    obtain ⟨t, b⟩ := q
+    obtain ⟨t', ht', hweigh⟩ := (GD.backQ_rateQ env 0 GD.xOverXp1).1 t b hq
+    exact ⟨(t', b), ht', K.mul_congr.weigh_trans (K.mul_congr hweigh (Z.weigh_refl _)) hsr⟩
+  · intro hb env h
+    obtain ⟨q', hq', hsr'⟩ := hb env h
+    refine ⟨_, rateQ_xOverXp1 env h, ?_⟩
+    obtain ⟨t', ht', hweigh⟩ := (GD.backQ_rateQ env 0 GD.xOverXp1).1 _ _ (rateQ_xOverXp1 env h)
+    rw [ht'] at hq'
+    cases hq'
+    exact K.mul_congr.weigh_trans (K.mul_congr (K.weigh_symm hweigh) (Z.weigh_refl _)) hsr'
 
 def S_rate_uncond : Prop := ∀ env : Nat → Z,
   ∃ q, GD.rateQ env 0 GD.xOverXp1 = .ok q
@@ -502,56 +505,9 @@ theorem not_s_back_uncond : ¬ S_back_uncond := by
   rw [backQ_neg_one] at hq
   cases hq
 
-/-- PLANT (honest): the two unconditional forms match — vacuously,
-    both being false. Equivalence is not truth; the bill below prices a
-    step that buys nothing, and the record says so. -/
+/-- the two unconditional forms, bridged by their falsity alone: a bridge
+    that buys nothing, billed like the others -/
 theorem equiv_uncond_vacuous : S_rate_uncond ↔ S_back_uncond :=
   ⟨fun h => absurd h not_s_rate_uncond, fun h => absurd h not_s_back_uncond⟩
 
 end PLC.StmtPrice
-
-open Lean Elab Command in
-elab "#bill " t:ident : command => do
-  let env ← getEnv
-  let b := bill env t.getId
-  let ax ← Lean.collectAxioms t.getId
-  logInfo m!"BILL {t.getId} axioms=[{String.intercalate "," (ax.toList.map toString)}] ctors={b.ctors} types={b.types} defs={b.defs} thms={b.thms} recs={b.recs} quot={b.quots}"
-
-#print axioms PLC.StmtPrice.max_add_min_via_bridge
-#print axioms PLC.StmtPrice.equiv_cond
-#print axioms PLC.StmtPrice.equiv_fwd_back5
-#print axioms PLC.StmtPrice.equiv_rate_back
-#bill PLC.StmtPrice.maxN_add_minN
-#bill PLC.StmtPrice.max_succ_succ'
-#bill PLC.StmtPrice.min_succ_succ'
-#bill PLC.StmtPrice.maxN_eq_max
-#bill PLC.StmtPrice.minN_eq_min
-#bill PLC.StmtPrice.max_add_min_via_bridge
-#bill PLC.StmtPrice.valQ_divMul
-#bill PLC.StmtPrice.s1c
-#bill PLC.StmtPrice.s2c
-#bill PLC.StmtPrice.equiv_cond
-#bill PLC.StmtPrice.s2u
-#bill PLC.StmtPrice.not_s1u
-#bill PLC.StmtPrice.not_equiv_uncond
-#bill PLC.StmtPrice.endOnly_agrees_on_ok
-#bill PLC.StmtPrice.endOnly_hidden_answers
-#bill PLC.StmtPrice.not_endonly_eq_valQ
-#bill PLC.StmtPrice.fwd_x2_r
-#bill PLC.StmtPrice.fwd_x5_r
-#bill PLC.StmtPrice.s_fwd5
-#bill PLC.StmtPrice.s_back5
-#bill PLC.StmtPrice.equiv_fwd_back5
-#bill PLC.StmtPrice.x5_anchor_fwd
-#bill PLC.StmtPrice.x5_anchor_back
-#bill PLC.StmtPrice.s_rate
-#bill PLC.StmtPrice.s_back
-#bill PLC.StmtPrice.equiv_rate_back
-#bill PLC.StmtPrice.not_s_rate_uncond
-#bill PLC.StmtPrice.not_s_back_uncond
-#bill PLC.StmtPrice.equiv_uncond_vacuous
-#bill PLC.GD.backQ_rateQ
-#bill PLC.GD.example_rate
-#bill PLC.GD.example_back
-#bill PLC.G.x5_rate_forward
-#bill PLC.G.x5_rate_backward

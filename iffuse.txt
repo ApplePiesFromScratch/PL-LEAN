@@ -1,0 +1,5 @@
+PLC.StmtPrice.equiv_cond forward=uses backward=uses
+PLC.StmtPrice.equiv_fwd_back5 forward=uses backward=uses
+PLC.StmtPrice.equiv_rate_back forward=uses backward=uses
+PLC.StmtPrice.equiv_uncond_vacuous forward=uses backward=uses
+Plants.iff_unlinked forward=UNUSED backward=UNUSED
